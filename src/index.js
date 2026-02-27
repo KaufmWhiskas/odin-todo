@@ -4,12 +4,12 @@ import projectManager from "./projectController.js";
 import domController from "./domController.js";
 import popUpLogic from "./todoPopup.js";
 
-function createToDo(fieldValues) {
+function createToDo(fields) {
   return new ToDo(
-    fieldValues[0],
-    fieldValues[1],
-    fieldValues[2],
-    fieldValues[3],
+    fields.title,
+    fields.description,
+    fields.dueDate,
+    fields.priority
   );
 }
 
@@ -24,7 +24,7 @@ function editToDo(uuid) {
     fieldValues[0],
     fieldValues[1],
     fieldValues[2],
-    fieldValues[3],
+    fieldValues[3]
   );
 
   domController.buildToDo(activeProject);

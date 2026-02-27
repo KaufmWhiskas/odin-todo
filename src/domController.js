@@ -19,12 +19,12 @@ function clearFieldValues() {
 
 function getFieldValues() {
   const formData = new FormData(form);
-  return [
-    formData.get("title"),
-    formData.get("description"),
-    formData.get("duedate"),
-    formData.get("priority"),
-  ];
+  return {
+    title: formData.get("title"),
+    description: formData.get("description"),
+    dueDate: formData.get("duedate"),
+    priority: formData.get("priority"),
+  };
 }
 
 function getElementUUID(targetElement) {
