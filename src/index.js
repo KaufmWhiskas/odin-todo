@@ -18,13 +18,13 @@ function editToDo(uuid) {
   const todo = activeProject.getToDoByUUID(uuid);
 
   if (!todo) return;
-  const fieldValues = domController.getFieldValues();
+  const fields = domController.getFieldValues();
 
   todo.updateToDo(
-    fieldValues[0],
-    fieldValues[1],
-    fieldValues[2],
-    fieldValues[3]
+    fields.title,
+    fields.description,
+    fields.dueDate,
+    fields.priority
   );
 
   domController.buildToDo(activeProject);
@@ -38,29 +38,6 @@ function addToDoToProject() {
 
   domController.buildToDo(activeProject);
 }
-
-function addTestToDoToProject() {
-  const todo = createToDo([
-    "Test Title",
-    "A small test description, which can of course get quite a bit longer and more descriptive such as the user is happy with its verbosity, he can still add more and more and it should probably be too much at some point, well this text is to test that of course.",
-    "2024-12-12",
-    "low",
-  ]);
-  const activeProject = projectManager.getActiveProject();
-  activeProject.addToDo(todo);
-  domController.buildToDo(activeProject);
-}
-
-addTestToDoToProject();
-addTestToDoToProject();
-addTestToDoToProject();
-addTestToDoToProject();
-addTestToDoToProject();
-addTestToDoToProject();
-addTestToDoToProject();
-addTestToDoToProject();
-addTestToDoToProject();
-addTestToDoToProject();
 
 const submitToDoButton = document.querySelector("#popup-submit");
 submitToDoButton.addEventListener("click", (event) => {
