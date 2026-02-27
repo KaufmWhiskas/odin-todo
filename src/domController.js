@@ -1,0 +1,72 @@
+import pencilSVG from "../imgs/pencil.svg";
+import popUpLogic from "./todoPopup.js";
+
+const form = document.querySelector(".popup-window");
+
+function clearFieldValues() {
+  form.reset();
+
+  delete form.dataset.currentTodoId;
+
+  const submitButton = document.querySelector("#popup-submit");
+  submitButton.value = "Add Todo";
+
+  const deleteButton = form.querySelector("#popup-delete");
+  if (deleteButton) {
+    deleteButton.classList.add("hidden");
+  }
+}
+
+function getFieldValues() {
+  const formData = new FormData(form);
+  return [
+    formData.get("title"),
+    formData.get("description"),
+    formData.get("duedate"),
+    formData.get("priority"),
+  ];
+}
+
+function getElementUUID(targetElement) {
+  const container = targetElement.closest(".todo-container");
+  return container ? container.dataset.id : null;
+}
+
+function createElement(tag, className, text) {
+  const element = document.createElement(tag);
+  element.classList.add(className);
+  element.textContent = text;
+  return element;
+}
+
+function buildToDo(activeProject) {
+  const todoListContainer = document.querySelector(".todo-list-container");
+  todoListContainer.innerHTML = "";
+
+  activeProject.readToDoList().forEach((todo) => {
+    const todoContainer = document.createElement("div");
+    todoContainer.classList.add("todo-container");
+    todoContainer.dataset.id = todo.unid;
+
+    const title = createElement("h3", "title", todo.title);
+    const description = createElement("p", "description", todo.description);
+    const dueDate = createElement("p", "due-date", todo.dueDate);
+    const priority = createElement("p", "priority", todo.priority);
+    const editButton = createElement("input", "edit-button", "");
+    const footerDiv = createElement("div", "footer-div", "");
+
+    editButton.setAttribute("type", "image");
+    editButton.setAttribute("src", pencilSVG);
+
+    editButton.addEventListener("click", (event) => {
+      event.preventDefault();
+      popUpLogic.toggleSpecificPopUp(getElementUUID(event.target));
+    });
+
+    footerDiv.append(priority, editButton, dueDate);
+    todoContainer.append(title, description, footerDiv);
+    todoListContainer.appendChild(todoContainer);
+  });
+}
+
+export default { getFieldValues, buildToDo, clearFieldValues };

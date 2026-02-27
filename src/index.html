@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todododo</title>
+  </head>
+  <body>
+    <div class="header">
+      <button class="add-to-do-button">+</button>
+      <h1>A simple ToDo App</h1>
+    </div>
+    <div class="todo-list-container">
+
+    </div>
+    <div class="popup hidden">
+      <form class="popup-window">
+        <div class="popup-header">
+          <h3>ToDo</h3>
+          <button id="popup-close">X</button>
+        </div>
+        <div class="popup-window-content">
+          <div class="input-title">
+            <label for="title">ToDo Title</label>
+            <input type="text" name="title" id="title" required>
+          </div>
+          <div class="input-description">
+            <label for="description">ToDo Details</label>
+            <textarea name="description" id="description" rows="5" ></textarea>
+          </div>
+          <div class="input-due-date">
+            <label for="duedate">Till</label>
+            <input type="date" name="duedate" id="duedate">
+          </div>
+          <div class="input-priority">
+            <p>Priority</p>
+            <input type="radio" name="priority" id="high-priority" value="high" required>
+            <label for="high-priority">High</label>
+            <input type="radio" name="priority" id="medium-priority" value="medium" required>
+            <label for="medium-priority">Medium</label>
+            <input type="radio" name="priority" id="low-priority" value="low" required>
+            <label for="low-priority">Low</label>
+          </div>
+          <div class="popup-buttons">
+          <input type="submit" name="popup-submit" id="popup-submit" value="Add Todo">
+          <button id="popup-delete" class="hidden">Delete Todo</button> 
+          </div>
+        </div>
+      </form>
+    </div>
+  </body>
+</html>

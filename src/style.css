@@ -1,0 +1,247 @@
+/* http://meyerweb.com/eric/tools/css/reset/ 
+   v2.0 | 20110126
+   License: none (public domain)
+*/
+
+html, body, div, span, applet, object, iframe,
+h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+a, abbr, acronym, address, big, cite, code,
+del, dfn, em, img, ins, kbd, q, s, samp,
+small, strike, strong, sub, sup, tt, var,
+b, u, i, center,
+dl, dt, dd, ol, ul, li,
+fieldset, form, label, legend,
+table, caption, tbody, tfoot, thead, tr, th, td,
+article, aside, canvas, details, embed, 
+figure, figcaption, footer, header, hgroup, 
+menu, nav, output, ruby, section, summary,
+time, mark, audio, video {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	font-size: 100%;
+	font: inherit;
+	vertical-align: baseline;
+}
+/* HTML5 display-role reset for older browsers */
+article, aside, details, figcaption, figure, 
+footer, header, hgroup, menu, nav, section {
+	display: block;
+}
+body {
+	line-height: 1;
+}
+ol, ul {
+	list-style: none;
+}
+blockquote, q {
+	quotes: none;
+}
+blockquote:before, blockquote:after,
+q:before, q:after {
+	content: '';
+	content: none;
+}
+table {
+	border-collapse: collapse;
+	border-spacing: 0;
+}
+
+/* MY CSS */
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html, body {
+    background-color: #FFFCF2;
+    height: 100%;
+}
+
+.header {
+    display: flex;
+    background-color: #EB5E28;
+    height: 5vh;
+    padding: 8px 0 0px 8px;
+    box-shadow: #CCC5B9 0 4px 4px;
+}
+
+.header button {
+    background-color: #FFFCF2;
+    width: 28px;
+    height: 28px;
+    border: none;
+    border-radius: 32px;
+    margin-right: 16px;
+    font-size: 24px;
+    color: #403D39;
+}
+
+.header button:hover {
+    background-color: #403D39;
+    color: #FFFCF2;
+}
+
+.header h1 {
+    color: #FFFCF2;
+    font-size: 36px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.todo-list-container {
+    height: 95vh;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 16px;
+    padding: 16px;
+}
+
+.title {
+    background-color: #252422;
+    color: #FFFCF2;
+    text-align: center;
+    height: 24px;
+    font-size: 24px;
+}
+
+.todo-container {
+    display: grid;
+    grid-template-rows: 1fr 3fr 1fr;
+    background-color: #CCC5B9;
+    height: 100%;
+    box-shadow: #CCC5B9 1px 4px 4px;
+}
+
+.todo-container .description {
+    padding: 8px 8px 0 8px;
+}
+
+.footer-div {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    padding: 8px;
+    position: relative;
+}
+
+.footer-div input {
+    height: 32px;
+    width: 32px;
+    border: #403D39 solid 1px;
+    border-radius: 16px;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%); 
+}
+
+/* POPUP-CSS */
+
+.popup {
+    display: flex;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    background-size: cover;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(37, 36, 34, 80%);
+    justify-content: center;
+    align-items: center;
+}
+
+.popup-window {
+    background-color: #CCC5B9;
+    height: 44%;
+    width: 40%;
+    border-radius: 16px;
+}
+
+.popup-window-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 20px;
+    padding: 16px 16px 16px 16px;
+}
+
+.popup-buttons {
+    display: flex;
+    justify-content: space-between;
+}
+
+.popup-window input {
+    border: none;
+    border-radius: 8px;
+    height: 20px;
+}
+
+#popup-delete {
+    border: none;
+    border-radius: 16px;
+    height: 20px;
+}
+
+#popup-delete:hover {
+    background-color: #EB5E28;
+    color: #FFFCF2;
+}
+
+.input-description textarea {
+    border: none;
+    border-radius: 8px;
+}
+
+.input-title,
+.input-description,
+.input-due-date {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.popup-header {
+    display: flex;
+    justify-content: space-between;
+    background-color: #EB5E28;
+    width: 100%;
+    font-size: 36px;
+    height: 40px;
+    text-align: center;
+    padding: 2px 0;
+    border-radius: 16px 16px 0 0 ;
+}
+
+.popup-header h3,
+.popup-header button {
+    margin: 2px 8px;
+    color: #FFFCF2;
+}
+
+.popup-header button {
+    background-color: #FFFCF2;
+    border: none;
+    border-radius: 32px;
+    margin-top: 6px;
+    width: 24px;
+    height: 24px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    font-weight: bold;
+    color: #403D39;
+}
+
+.popup-header button:hover {
+    background-color: #403D39;
+    color: #FFFCF2;
+}
+
+#popup-submit:hover {
+    background-color: #403D39;
+    color: #FFFCF2;
+}
+
+.hidden {
+    visibility: hidden;
+}
