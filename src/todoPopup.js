@@ -1,16 +1,9 @@
 import projectManager from "./projectController.js";
 
-let popupVisability = false;
 const popupContainer = document.querySelector(".popup");
 
 function togglePopUp() {
-  if (popupVisability) {
-    popupVisability = false;
-    popupContainer.classList.add("hidden");
-  } else {
-    popupVisability = true;
-    popupContainer.classList.remove("hidden");
-  }
+  popupContainer.classList.toggle("hidden");
 }
 
 function toggleSpecificPopUp(uuid) {
