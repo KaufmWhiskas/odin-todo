@@ -1,4 +1,5 @@
 import pencilSVG from "../imgs/pencil.svg";
+import projectManager from "./projectController.js";
 import popUpLogic from "./todoPopup.js";
 
 const form = document.querySelector(".popup-window");
@@ -69,4 +70,23 @@ function buildToDo(activeProject) {
   });
 }
 
-export default { getFieldValues, buildToDo, clearFieldValues };
+function buildSidebar(projectList) {
+  const sidebarContainer = document.querySelector(".sidebar-project-list");
+  sidebarContainer.innerHTML = "";
+  const activeProject = projectManager.getActiveProject().name;
+
+  projectList.forEach((project) => {
+    const projectButton = createElement(
+      "button",
+      "sidebar-project-button",
+      project.name
+    );
+
+    if (project.name == activeProject) {
+      projectButton.id = "active-project";
+    }
+    sidebarContainer.appendChild(projectButton);
+  });
+}
+
+export default { getFieldValues, buildToDo, clearFieldValues, buildSidebar };

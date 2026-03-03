@@ -86,3 +86,17 @@ popupDeleteButton.addEventListener("click", (event) => {
   popUpLogic.togglePopUp();
   domController.clearFieldValues();
 });
+
+const addProjectButton = document.querySelector("#add-project-button");
+addProjectButton.addEventListener("click", (event) => {
+  event.preventDefault();
+
+  let projectName = document.querySelector("#project-name");
+
+  projectManager.addProject(projectName.value);
+  projectManager.setActiveProject(projectName.value);
+  domController.buildSidebar(projectManager.projects);
+  projectName.value = "";
+});
+
+domController.buildSidebar(projectManager.projects);
