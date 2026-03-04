@@ -27,6 +27,7 @@ function editToDo(uuid) {
     fields.priority
   );
 
+  projectManager.localSaveProjects();
   domController.buildToDo(activeProject);
 }
 
@@ -36,6 +37,7 @@ function addToDoToProject() {
 
   activeProject.addToDo(todo);
 
+  projectManager.localSaveProjects();
   domController.buildToDo(activeProject);
 }
 
@@ -83,6 +85,7 @@ popupDeleteButton.addEventListener("click", (event) => {
     domController.buildToDo(activeProject);
   }
 
+  projectManager.localSaveProjects();
   popUpLogic.togglePopUp();
   domController.clearFieldValues();
 });
@@ -98,6 +101,7 @@ addProjectButton.addEventListener("click", (event) => {
   domController.buildSidebar(projectManager.projects);
   projectName.value = "";
   domController.buildToDo(projectManager.getActiveProject());
+  projectManager.localSaveProjects();
 });
 
 domController.buildSidebar(projectManager.projects);

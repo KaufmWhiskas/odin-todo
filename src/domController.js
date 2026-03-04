@@ -68,6 +68,7 @@ function buildToDo(activeProject) {
       event.preventDefault();
       todo.toggleComplete();
       buildToDo(projectManager.getActiveProject());
+      projectManager.localSaveProjects();
     });
 
     if (todo.status === 1) {
@@ -106,6 +107,7 @@ function buildSidebar(projectList) {
       projectManager.setActiveProject(project.name);
       buildSidebar(projectManager.projects);
       buildToDo(projectManager.activeProject);
+      projectManager.localSaveProjects();
     });
     sidebarContainer.appendChild(projectButton);
   });
