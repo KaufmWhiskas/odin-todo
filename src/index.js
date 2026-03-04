@@ -41,8 +41,8 @@ function addToDoToProject() {
   domController.buildToDo(activeProject);
 }
 
-const submitToDoButton = document.querySelector("#popup-submit");
-submitToDoButton.addEventListener("click", (event) => {
+const form = document.querySelector(".popup-window");
+form.addEventListener("submit", (event) => {
   event.preventDefault();
 
   const form = document.querySelector("form");
