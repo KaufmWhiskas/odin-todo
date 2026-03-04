@@ -175,18 +175,29 @@ body {
 .todo-list-container {
   height: 95vh;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  grid-template-rows: repeat(3, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
   gap: 16px;
   padding: 16px;
+  flex: 1;
 }
 
 .title {
   background-color: #252422;
   color: #fffcf2;
   text-align: center;
-  height: 24px;
+  height: 32px;
   font-size: 24px;
+  border: none;
+}
+
+.complete-todo {
+  background-color: #eb5e28;
+  color: #fffcf2;
+  text-align: center;
+  height: 32px;
+  font-size: 24px;
+  border: none;
 }
 
 .todo-container {
@@ -195,6 +206,8 @@ body {
   background-color: #ccc5b9;
   height: 100%;
   box-shadow: #ccc5b9 1px 4px 4px;
+  overflow: hidden;
+  overflow-wrap: break-word;
 }
 
 .todo-container .description {

@@ -49,7 +49,7 @@ function buildToDo(activeProject) {
     todoContainer.classList.add("todo-container");
     todoContainer.dataset.id = todo.unid;
 
-    const title = createElement("h3", "title", todo.title);
+    const title = createElement("button", "title", todo.title);
     const description = createElement("p", "description", todo.description);
     const dueDate = createElement("p", "due-date", todo.dueDate);
     const priority = createElement("p", "priority", todo.priority);
@@ -64,9 +64,24 @@ function buildToDo(activeProject) {
       popUpLogic.toggleSpecificPopUp(getElementUUID(event.target));
     });
 
-    footerDiv.append(priority, editButton, dueDate);
-    todoContainer.append(title, description, footerDiv);
-    todoListContainer.appendChild(todoContainer);
+    title.addEventListener("click", (event) => {
+      event.preventDefault();
+      todo.toggleComplete();
+      buildToDo(projectManager.getActiveProject());
+    });
+
+    if (todo.status === 1) {
+      title.classList.add("complete-todo");
+      title.classList.remove("title");
+
+      footerDiv.append(priority, dueDate);
+      todoContainer.append(title, description, footerDiv);
+      todoListContainer.appendChild(todoContainer);
+    } else {
+      footerDiv.append(priority, editButton, dueDate);
+      todoContainer.append(title, description, footerDiv);
+      todoListContainer.appendChild(todoContainer);
+    }
   });
 }
 
@@ -85,6 +100,13 @@ function buildSidebar(projectList) {
     if (project.name == activeProject) {
       projectButton.id = "active-project";
     }
+
+    projectButton.addEventListener("click", (event) => {
+      event.preventDefault();
+      projectManager.setActiveProject(project.name);
+      buildSidebar(projectManager.projects);
+      buildToDo(projectManager.activeProject);
+    });
     sidebarContainer.appendChild(projectButton);
   });
 }

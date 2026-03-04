@@ -97,6 +97,7 @@ addProjectButton.addEventListener("click", (event) => {
   projectManager.setActiveProject(projectName.value);
   domController.buildSidebar(projectManager.projects);
   projectName.value = "";
+  domController.buildToDo(projectManager.getActiveProject());
 });
 
 domController.buildSidebar(projectManager.projects);
